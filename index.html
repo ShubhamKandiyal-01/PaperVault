@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperVault – College Question Paper Library</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        PaperVault
+      </a>
+      <ul class="nav-links">
+        <li><a href="#library">Library</a></li>
+        <li><a href="#" onclick="showAll()">Browse All</a></li>
+        <li><span class="nav-badge" id="nav-count">…</span></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ───────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        📚 Open Access Library
+      </div>
+      <h1>Find Past Papers <em>Instantly.</em></h1>
+      <p class="hero-sub">
+        Browse, search, and download college question papers by subject, semester, year, and branch — all in one place.
+      </p>
+
+      <!-- Search -->
+      <div class="search-wrap" id="hero-search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by subject name…"
+          autocomplete="off"
+          oninput="handleSearch(this.value)"
+        />
+        <button class="search-btn" onclick="scrollToLibrary()">
+          Search &rarr;
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="stat-papers">—</div>
+          <div class="stat-label">Question Papers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-subjects">—</div>
+          <div class="stat-label">Subjects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-branches">—</div>
+          <div class="stat-label">Branches</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative card stack -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card-stack">
+        <div class="stack-card stack-card-1"></div>
+        <div class="stack-card stack-card-2"></div>
+        <div class="stack-card stack-card-3">
+          <div class="card-line accent"></div>
+          <div class="card-line med"></div>
+          <div class="card-line short"></div>
+          <div class="card-line" style="width:80%"></div>
+          <div class="card-line short"></div>
+          <div class="card-line" style="width:55%"></div>
+          <div class="card-line med"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Library Section ────────────────────── -->
+  <section class="library-section" id="library">
+    <div class="section-header">
+      <h2 class="section-title">Question Papers</h2>
+      <span class="result-count" id="result-count"></span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <span class="filter-label">Filter by:</span>
+
+      <select class="filter-select" id="filter-year" onchange="applyFilters()">
+        <option value="">All Years</option>
+      </select>
+
+      <select class="filter-select" id="filter-sem" onchange="applyFilters()">
+        <option value="">All Semesters</option>
+      </select>
+
+      <select class="filter-select" id="filter-branch" onchange="applyFilters()">
+        <option value="">All Branches</option>
+      </select>
+
+      <button class="clear-btn" onclick="clearFilters()">✕ Clear</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid" id="cards-grid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ─── PDF Modal ──────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-subject-title">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-subject" id="modal-subject-title">—</div>
+          <div class="modal-meta" id="modal-meta">—</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-placeholder">
+          <div class="pdf-icon">
+            <span>PDF</span>
+          </div>
+          <p class="pdf-note" id="modal-pdf-note">
+            Add your PDF files to the <code>/pdfs/</code> folder and update the JSON to point to real paths. Click below to open in a new tab.
+          </p>
+          <button class="pdf-open-btn" id="modal-open-btn" onclick="openPdfInTab()">
+            Open PDF in New Tab ↗
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">PaperVault</div>
+      <div class="footer-text">A free, open-access digital library for college question papers.</div>
+      <div class="footer-text">Built with ♥ for students</div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <!-- ─── Data & Logic ────────────────────────── -->
+  
+  <script src="script.js"></script>
+</body>
+</html>
+
